@@ -1,47 +1,67 @@
 # Schemify SDK
 
-Everything you need to build plugins and themes for [Schemify](https://github.com/Scouren), the schematic editor for analog and mixed-signal IC design. The editor itself is a separate product; this repository holds the open parts it is built on.
+What you need to build plugins and themes for [Schemify](https://github.com/Scouren), the schematic editor for analog and mixed-signal IC design: the plugin ABI and its guest SDKs, the file format crate, templates in ten languages and the reference UI pack. The editor itself is developed privately; this repository holds the open parts it is built on.
 
-## What changed (November 2026)
-
-Schemify's editor and core are now developed privately. This repository, which used to hold all of Schemify, now holds only the parts plugin and theme authors build on.
-
-- **Your designs are safe.** The file format stays open and documented (`docs/spec/format.md`, `crates/protocol/format`), so `.shcomp`, `.shbench` and project files never depend on a closed tool to be read.
-- **Plugins keep working.** The plugin ABI, its SDKs and the default UI pack are here, and `docs/plugins/versioning.md` says what a release may change.
-- **The app stays free to use.** The editor, simulation, docs pages, the stores and themes cost nothing; the AI assistant is the paid part.
-- **Code already published stays MIT.** Everything released under MIT before this change keeps that licence.
+- **Your designs stay readable.** The file format is open and documented (`docs/spec/format.md`, `crates/protocol/format`), so `.shcomp`, `.shbench` and project files never need a closed tool to be read.
+- **Plugins keep working.** `docs/plugins/versioning.md` says what a release may change: within an ABI version, only additions.
+- **Code already published stays MIT.**
 
 ## What is here
 
 | Path | What it is |
 |---|---|
-| `crates/protocol/format` | The Schemify file format: one line per object, sorted by a stable id. Read and write `.shcomp`, `.shbench` and project files. |
-| `crates/protocol/abi` | The plugin ABI, plus the guest SDK for Rust (`features = ["guest"]`). |
-| `crates/protocol/abi/sdk` | Guest SDKs for C, Zig, Go, Odin and AssemblyScript, each with a conformance suite. |
-| `sdk/rust/vcs` | `schemify-vcs`: what every version-control plugin shares (the backend rows for git, Mercurial, Jujutsu, Subversion and Perforce, the Source control pane, the annotate file, the driver). See `docs/plugins/vcs.md`. |
-| `examples/plugins` | A small working plugin in each of ten languages. Copy one to start. |
+| `crates/protocol/abi` | The plugin ABI (`schemify-abi`), plus the Rust guest SDK (`features = ["guest"]`). |
+| `crates/protocol/abi/sdk` | Guest SDKs for C (also used from C++, D, Nim and Swift), Zig, Go, Odin and AssemblyScript, each with a conformance guest (`CONFORMANCE.md`). |
+| `crates/protocol/format` | The file format (`schemify-format`): one line per object, sorted by a stable id. Reads and writes `.shcomp`, `.shbench` and project files. |
+| `sdk/rust/vcs` | `schemify-vcs`: what the version-control plugins share (git, Mercurial, Jujutsu, Subversion, Perforce). See `docs/plugins/vcs.md`. |
+| `examples/plugins` | The `hello` plugin in ten languages, each with its built `hello.wasm`. Copy one to start. |
+| `examples/listing` | A complete store listing (a theme), for `schemify plugin check` and `publish`. |
 | `ui/default-plugin` | The editor's default UI as a reference UI pack: every node id and style a theme can change. |
-| `ui/themes/modern` | A complete theme package: records only, with `color`/`size` tokens and `.light` variants. Copy it to start a theme. |
-| `docs/plugins` | How to lay out, test and publish a plugin. |
-| `docs/spec` | The file format, the plugin ABI, the Lua config API, edit operations, expressions and docs pages. |
-| `docs/examples/init.lua` | An example user config. |
+| `ui/themes/modern` | A theme package: records only, `color`/`size` tokens and `.light` variants. Copy it to start a theme. |
+| `docs/plugins` | How to lay out, test, version and publish a plugin. |
+| `docs/spec` | The plugin ABI, the file format, the Lua config API, edit operations, expressions and docs pages. |
+
+## The ABI in one screen
+
+Plugin ABI **version 1** (`schemify_abi::ABI_VERSION`); the normative text is `docs/spec/plugin-abi.md`.
+
+- A plugin is a core `wasm32-unknown-unknown` module: no WASI, no component model. Any language that compiles to it works.
+- It exports `memory`, `schemify_abi() -> u32` (returns 1; any other value refuses the load), `schemify_alloc(len) -> ptr` and `schemify_on_event(ptr, len) -> u64`. `schemify_call(fn_id, ptr, len) -> u64` is optional: it serves pure expression functions.
+- The host sends one event at a time as line records (`Event`). The plugin answers with output records (`Out`): UI, commands, keymaps, annotations, functions, logs, I/O requests. It reads the design from snapshot tables (`Table`, `col`), never from host memory.
+- Host imports live in module `schemify`. Reads, writes, `spawn`, `fetch` and the clipboard need a grant (`read_project`, `read:<NAME>`, `write_project`, `spawn:<binary>`, `network`, `clipboard`). The plugin requests them in its `schemify.project`, and it gets what it requested **and** the user granted. Every I/O call returns a handle, and its result arrives later as an `IoDone` event.
+- Each event gets 10^8 fuel by default (`FUEL_DEFAULT`, about one instruction per unit), and a plugin's memory is capped at 256 MiB (`MEMORY_BYTES_MAX`). Running out of fuel or trapping is a fault, which shows in the editor's status line. The editor keeps running.
+
+A minimal Rust plugin is `examples/plugins/rust/src/lib.rs`.
 
 ## Build and test
 
 You need Rust 1.95 or newer.
 
 ```sh
-cargo test --workspace
+cargo test --workspace          # the ABI, format and vcs crates
 ```
 
-To build a guest module, add the wasm target once (`rustup target add wasm32-unknown-unknown`) and follow the example for your language in `examples/plugins/`.
+To build a guest, add the wasm target once (`rustup target add wasm32-unknown-unknown`) and follow the README of your language's template in `examples/plugins/`. The Rust one:
+
+```sh
+cd examples/plugins/rust
+cargo build --release           # target/wasm32-unknown-unknown/release/hello.wasm
+```
 
 ## Write a plugin
 
-1. Copy an example from `examples/plugins/<language>/`.
-2. Point your Schemify config at the folder: `schemify.pack.add{ path = "~/dev/my-plugin" }` in `init.lua`.
-3. Unit-test its logic natively, then load it in the free app from its folder (see `docs/plugins/testing.md`).
-4. Publish it as described in `docs/plugins/publishing.md`.
+1. Start from a template: copy `examples/plugins/<language>/`, or run `schemify plugin new plugin <name> --lang <language>`.
+2. Load it from its folder. A `path` package is used in place, so a rebuild shows up on the next start:
+
+   ```lua
+   -- init.lua
+   schemify.pack.add {
+     { path = "~/dev/my-plugin", grant = { "read_project" } },
+   }
+   ```
+
+3. Unit-test its logic natively, then in the app (`docs/plugins/testing.md`). `schemify pack status` lists any grant it requests that you did not give.
+4. Publish it: `schemify plugin check`, `preview` and `publish` (`docs/plugins/publishing.md`). Listings go to [schemify-index](https://github.com/Scouren/schemify-index).
 
 ## License
 
