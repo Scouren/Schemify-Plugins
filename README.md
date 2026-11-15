@@ -2,9 +2,9 @@
 
 What you need to build plugins and themes for [Schemify](https://github.com/Scouren), the schematic editor for analog and mixed-signal IC design: the plugin ABI and its guest SDKs, the file format crate, templates in ten languages and the reference UI pack. The editor itself is developed privately; this repository holds the open parts it is built on.
 
-[![Designing an op-amp in Schemify: PDK, simulator and layout setup in the store, the agent turning specifications into a topology, a Verilog-A block diagram and, block by block, a transistor design, and the same bench simulated on ngspice, Xyce, Spectre and HSPICE](assets/demo.webp)](assets/demo.mp4)
+[![Designing an op-amp in Schemify: PDK, simulator and layout setup in the store, the agent turning specifications into a topology, a Verilog-A block diagram and, block by block, a transistor design, and the same bench simulated on ngspice, Xyce, Spectre and HSPICE](assets/demo.webp)](https://scouren.github.io/Schemify-Plugins/assets/demo.mp4)
 
-*3:04 demo, real app footage and real simulator runs ([MP4](assets/demo.mp4), [captions](assets/demo.srt), [how it was made](demo/README.md)).*
+*3:04 demo, real app footage and real simulator runs ([watch](https://scouren.github.io/Schemify-Plugins/assets/demo.mp4), [MP4](assets/demo.mp4), [captions](assets/demo.srt), [how it was made](demo/README.md)).*
 
 - **Your designs stay readable.** The file format is open and documented (`docs/spec/format.md`, `crates/protocol/format`), so `.shcomp`, `.shbench` and project files never need a closed tool to be read.
 - **Plugins keep working.** `docs/plugins/versioning.md` says what a release may change: within an ABI version, only additions.
