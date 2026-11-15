@@ -1,0 +1,117 @@
+[
+ {
+  "id": "open",
+  "text": "This is Schemify, with a new op-amp project.",
+  "say": "This is Skemmify, with a new op amp project."
+ },
+ {
+  "id": "pdk1",
+  "text": "First, a process kit. The store's PDKs tab lists the open kits.",
+  "say": "First, a process kit. The store's P D K tab lists the open kits."
+ },
+ {
+  "id": "pdk2",
+  "text": "One click on Install downloads an open 45 nm kit, checks its hash and generates its transistors.",
+  "say": "One click on Install downloads an open forty-five nanometer kit, checks its hash, and generates its transistors."
+ },
+ {
+  "id": "pdk3",
+  "text": "Use in project, and every cell has its devices and corners.",
+  "say": "Use in project, and every cell has its devices and corners."
+ },
+ {
+  "id": "sim1",
+  "text": "Next, simulators. Spectre and HSPICE run on our lab server, under its licences.",
+  "say": "Next, simulators. Specter and H spice run on our lab server, under its licenses."
+ },
+ {
+  "id": "sim2",
+  "text": "The SSH card takes a host and a command. Probe finds Spectre in under a third of a second.",
+  "say": "The S S H card takes a host and a command. Probe finds Specter in under a third of a second."
+ },
+ {
+  "id": "sim3",
+  "text": "HSPICE is set up the same way. Keys come from your SSH config; Schemify stores no passwords.",
+  "say": "H spice is set up the same way. Keys come from your S S H config. Skemmify stores no passwords."
+ },
+ {
+  "id": "vaf",
+  "text": "OpenVAF compiles Verilog-A for ngspice: one download into a sandbox, pinned by its hash.",
+  "say": "Open VAF compiles Verilog A for N G spice. One download into a sandbox, pinned by its hash."
+ },
+ {
+  "id": "lay1",
+  "text": "Layout tools work the same way: Magic for DRC, netgen for LVS.",
+  "say": "Layout tools work the same way. Magic for D R C, and net-gen for L V S."
+ },
+ {
+  "id": "lay2",
+  "text": "The checks panel shows the tool behind each check, found and ready.",
+  "say": "The checks panel shows the tool behind each check, found and ready."
+ },
+ {
+  "id": "ag1",
+  "text": "Now the agent. We give it the op-amp's specifications: gain, bandwidth, phase margin, load, power and supply.",
+  "say": "Now the agent. We give it the op amp's specifications. Gain, bandwidth, phase margin, load, power, and supply."
+ },
+ {
+  "id": "ag2",
+  "text": "It scores four topologies on the kit's gm/Id tables, recommends a five-transistor OTA with its reasons, and sets its own margins. We approve.",
+  "say": "It scores four topologies on the kit's G M over I D tables, recommends a five-transistor O T A with its reasons, and sets its own margins. We approve."
+ },
+ {
+  "id": "bd1",
+  "text": "It designs top-down: a block diagram first. The input pair, the mirror load and the tail, each a Verilog-A model.",
+  "say": "It designs top-down. A block diagram first. The input pair, the mirror load, and the tail, each a Verilog A model."
+ },
+ {
+  "id": "bd2",
+  "text": "OpenVAF failed to start on this machine, and the agent refused to fake the models. We fixed the install and told it so.",
+  "say": "Open VAF failed to start on this machine, and the agent refused to fake the models. We fixed the install, and told it so."
+ },
+ {
+  "id": "bd3",
+  "text": "On the models, the benches pass every spec, power included: 35.6 dB, 156 MHz, 91 degrees, 71 microwatts.",
+  "say": "On the models, the benches pass every spec, power included. Thirty-five point six decibels, a hundred and fifty-six megahertz, ninety-one degrees, and seventy-one microwatts."
+ },
+ {
+  "id": "bd4",
+  "text": "Then the burn-down: one block at a time becomes transistors, sized from gm/Id, and the same benches run again.",
+  "say": "Then the burn-down. One block at a time becomes transistors, sized from G M over I D, and the same benches run again."
+ },
+ {
+  "id": "bd5",
+  "text": "The tail's own check fails. The agent traces it to tables made for a different device flavor, switches to the matching one, and the tail passes.",
+  "say": "The tail's own check fails. The agent traces it to tables made for a different device flavor, switches to the matching one, and the tail passes."
+ },
+ {
+  "id": "bd6",
+  "text": "Pair and load follow. No Verilog-A is left: 36.3 dB, 152 MHz, 89 degrees, 78 microwatts. Every spec passes.",
+  "say": "Pair and load follow. No Verilog A is left. Thirty-six point three decibels, a hundred and fifty-two megahertz, eighty-nine degrees, and seventy-eight microwatts. Every spec passes."
+ },
+ {
+  "id": "py1",
+  "text": "Every job is also written as a Python deck. We switch the simulator to Xyce and press Simulate.",
+  "say": "Every job is also written as a Python deck. We switch the simulator to Zyce, and press Simulate."
+ },
+ {
+  "id": "py2",
+  "text": "The deck's last line names the target: the same circuit, written for Xyce, run here.",
+  "say": "The deck's last line names the target. The same circuit, written for Zyce, run here."
+ },
+ {
+  "id": "py3",
+  "text": "Spectre and HSPICE run the same bench on the lab server, with the kit's models sent along.",
+  "say": "Specter and H spice run the same bench on the lab server, with the kit's models sent along."
+ },
+ {
+  "id": "res",
+  "text": "Four simulators, one design: 36.3 dB, 152 MHz and 89 degrees on every one.",
+  "say": "Four simulators, one design. Thirty-six point three decibels, a hundred and fifty-two megahertz, and eighty-nine degrees on every one."
+ },
+ {
+  "id": "end",
+  "text": "Schemify. Kits, simulators and layout tools in a click, and an agent that designs with you.",
+  "say": "Skemmify. Kits, simulators, and layout tools in a click. And an agent that designs with you."
+ }
+]

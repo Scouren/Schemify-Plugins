@@ -1,0 +1,117 @@
+[
+ {
+  "id": "open",
+  "text": "This is Schemify, with a new op-amp project.",
+  "dur": 2.556
+ },
+ {
+  "id": "pdk1",
+  "text": "First, a process kit. The store's PDKs tab lists the open kits.",
+  "dur": 4.947
+ },
+ {
+  "id": "pdk2",
+  "text": "One click on Install downloads an open 45 nm kit, checks its hash and generates its transistors.",
+  "dur": 6.328
+ },
+ {
+  "id": "pdk3",
+  "text": "Use in project, and every cell has its devices and corners.",
+  "dur": 3.528
+ },
+ {
+  "id": "sim1",
+  "text": "Next, simulators. Spectre and HSPICE run on our lab server, under its licences.",
+  "dur": 5.658
+ },
+ {
+  "id": "sim2",
+  "text": "The SSH card takes a host and a command. Probe finds Spectre in under a third of a second.",
+  "dur": 5.443
+ },
+ {
+  "id": "sim3",
+  "text": "HSPICE is set up the same way. Keys come from your SSH config; Schemify stores no passwords.",
+  "dur": 7.047
+ },
+ {
+  "id": "vaf",
+  "text": "OpenVAF compiles Verilog-A for ngspice: one download into a sandbox, pinned by its hash.",
+  "dur": 7.03
+ },
+ {
+  "id": "lay1",
+  "text": "Layout tools work the same way: Magic for DRC, netgen for LVS.",
+  "dur": 6.268
+ },
+ {
+  "id": "lay2",
+  "text": "The checks panel shows the tool behind each check, found and ready.",
+  "dur": 3.433
+ },
+ {
+  "id": "ag1",
+  "text": "Now the agent. We give it the op-amp's specifications: gain, bandwidth, phase margin, load, power and supply.",
+  "dur": 7.94
+ },
+ {
+  "id": "ag2",
+  "text": "It scores four topologies on the kit's gm/Id tables, recommends a five-transistor OTA with its reasons, and sets its own margins. We approve.",
+  "dur": 9.762
+ },
+ {
+  "id": "bd1",
+  "text": "It designs top-down: a block diagram first. The input pair, the mirror load and the tail, each a Verilog-A model.",
+  "dur": 7.62
+ },
+ {
+  "id": "bd2",
+  "text": "OpenVAF failed to start on this machine, and the agent refused to fake the models. We fixed the install and told it so.",
+  "dur": 7.684
+ },
+ {
+  "id": "bd3",
+  "text": "On the models, the benches pass every spec, power included: 35.6 dB, 156 MHz, 91 degrees, 71 microwatts.",
+  "dur": 10.578
+ },
+ {
+  "id": "bd4",
+  "text": "Then the burn-down: one block at a time becomes transistors, sized from gm/Id, and the same benches run again.",
+  "dur": 7.789
+ },
+ {
+  "id": "bd5",
+  "text": "The tail's own check fails. The agent traces it to tables made for a different device flavor, switches to the matching one, and the tail passes.",
+  "dur": 8.326
+ },
+ {
+  "id": "bd6",
+  "text": "Pair and load follow. No Verilog-A is left: 36.3 dB, 152 MHz, 89 degrees, 78 microwatts. Every spec passes.",
+  "dur": 11.491
+ },
+ {
+  "id": "py1",
+  "text": "Every job is also written as a Python deck. We switch the simulator to Xyce and press Simulate.",
+  "dur": 5.657
+ },
+ {
+  "id": "py2",
+  "text": "The deck's last line names the target: the same circuit, written for Xyce, run here.",
+  "dur": 5.434
+ },
+ {
+  "id": "py3",
+  "text": "Spectre and HSPICE run the same bench on the lab server, with the kit's models sent along.",
+  "dur": 4.691
+ },
+ {
+  "id": "res",
+  "text": "Four simulators, one design: 36.3 dB, 152 MHz and 89 degrees on every one.",
+  "dur": 8.326
+ },
+ {
+  "id": "end",
+  "text": "Schemify. Kits, simulators and layout tools in a click, and an agent that designs with you.",
+  "dur": 6.085
+ }
+]

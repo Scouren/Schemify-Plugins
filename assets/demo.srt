@@ -1,0 +1,91 @@
+1
+00:00:03,900 --> 00:00:06,456
+This is Schemify, with a new op-amp project.
+
+2
+00:00:07,100 --> 00:00:12,047
+First, a process kit. The store's PDKs tab lists the open kits.
+
+3
+00:00:12,100 --> 00:00:18,428
+One click on Install downloads an open 45 nm kit, checks its hash and generates its transistors.
+
+4
+00:00:19,100 --> 00:00:22,628
+Use in project, and every cell has its devices and corners.
+
+5
+00:00:23,300 --> 00:00:28,958
+Next, simulators. Spectre and HSPICE run on our lab server, under its licences.
+
+6
+00:00:29,600 --> 00:00:35,043
+The SSH card takes a host and a command. Probe finds Spectre in under a third of a second.
+
+7
+00:00:37,200 --> 00:00:44,247
+HSPICE is set up the same way. Keys come from your SSH config; Schemify stores no passwords.
+
+8
+00:00:44,400 --> 00:00:51,430
+OpenVAF compiles Verilog-A for ngspice: one download into a sandbox, pinned by its hash.
+
+9
+00:00:52,600 --> 00:00:58,868
+Layout tools work the same way: Magic for DRC, netgen for LVS.
+
+10
+00:01:02,900 --> 00:01:06,333
+The checks panel shows the tool behind each check, found and ready.
+
+11
+00:01:07,000 --> 00:01:14,940
+Now the agent. We give it the op-amp's specifications: gain, bandwidth, phase margin, load, power and supply.
+
+12
+00:01:17,100 --> 00:01:26,862
+It scores four topologies on the kit's gm/Id tables, recommends a five-transistor OTA with its reasons, and sets its own margins. We approve.
+
+13
+00:01:29,500 --> 00:01:37,120
+It designs top-down: a block diagram first. The input pair, the mirror load and the tail, each a Verilog-A model.
+
+14
+00:01:37,400 --> 00:01:45,084
+OpenVAF failed to start on this machine, and the agent refused to fake the models. We fixed the install and told it so.
+
+15
+00:01:45,400 --> 00:01:55,978
+On the models, the benches pass every spec, power included: 35.6 dB, 156 MHz, 91 degrees, 71 microwatts.
+
+16
+00:01:56,300 --> 00:02:04,089
+Then the burn-down: one block at a time becomes transistors, sized from gm/Id, and the same benches run again.
+
+17
+00:02:04,400 --> 00:02:12,726
+The tail's own check fails. The agent traces it to tables made for a different device flavor, switches to the matching one, and the tail passes.
+
+18
+00:02:13,000 --> 00:02:24,491
+Pair and load follow. No Verilog-A is left: 36.3 dB, 152 MHz, 89 degrees, 78 microwatts. Every spec passes.
+
+19
+00:02:27,000 --> 00:02:32,657
+Every job is also written as a Python deck. We switch the simulator to Xyce and press Simulate.
+
+20
+00:02:33,900 --> 00:02:39,334
+The deck's last line names the target: the same circuit, written for Xyce, run here.
+
+21
+00:02:40,200 --> 00:02:44,891
+Spectre and HSPICE run the same bench on the lab server, with the kit's models sent along.
+
+22
+00:02:48,700 --> 00:02:57,026
+Four simulators, one design: 36.3 dB, 152 MHz and 89 degrees on every one.
+
+23
+00:02:57,600 --> 00:03:03,685
+Schemify. Kits, simulators and layout tools in a click, and an agent that designs with you.
