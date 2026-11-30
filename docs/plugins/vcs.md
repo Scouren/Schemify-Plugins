@@ -60,7 +60,7 @@ A reader hashes the working file the same way and ignores a file whose hash diff
 
 ## Writing a provider for another VCS
 
-A team with an in-house or commercial version-control system can write its own provider. The Rust helper crate [`schemify-vcs`](https://github.com/Scouren/Schemify-Plugins/tree/main/sdk/rust/vcs) does most of the work: one `Backend` row per VCS, and a driver that turns the row into the pane, the marks, the diffs and the `vcs.*` convention.
+A team with an in-house or commercial version-control system can write its own provider. The Rust helper crate [`schemify-vcs`](https://github.com/Scouren/Schemify-Plugins/tree/main/crates/vcs) does most of the work: one `Backend` row per VCS, and a driver that turns the row into the pane, the marks, the diffs and the `vcs.*` convention.
 
 1. **Write the row.** Fill these fields:
    - the program;

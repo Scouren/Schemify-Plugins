@@ -11,8 +11,9 @@ crate-type = ["cdylib"]
 [workspace]
 
 [dependencies]
-# Pin to the Schemify revision you build against (docs/plugins/repository.md).
-schemify-abi = { git = "https://github.com/Scouren/Schemify-Plugins", rev = "5df66f29afc869e86bd96cfe72e482108a7310f6", features = ["guest"] }
+# In your own repository, pin a revision of the SDK instead:
+#   schemify-abi = { git = "https://github.com/Scouren/Schemify-Plugins", rev = "<40-hex commit>" }
+schemify-abi = { path = "../../../sdk/rust" }
 
 # Small modules: size over speed, no unwinding (a panic is a trap the host reports).
 [profile.release]

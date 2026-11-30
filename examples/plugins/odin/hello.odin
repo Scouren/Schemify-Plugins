@@ -4,9 +4,11 @@
 //
 //   odin build . -target:freestanding_wasm32 -no-entry-point -o:size -out:hello.wasm \
 //     -source-code-locations:filename \
-//     -collection:schemify=../../../crates/protocol/abi/sdk/odin
+//     -collection:schemify=../../../sdk/odin \
+//     -extra-linker-flags:"--global-base=1048576 -z stack-size=1048576"
+//   ../../../sdk/merge.sh hello.wasm
 //
-// The collection points at Schemify's Odin library (crates/protocol/abi/sdk/odin). In your
+// The collection points at Schemify's Odin library (sdk/odin). In your
 // own repository, vendor that directory from a pinned Schemify revision (or a submodule)
 // and point -collection:schemify at it.
 package hello
