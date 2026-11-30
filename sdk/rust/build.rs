@@ -1,6 +1,6 @@
 //! Links libschemify.a, the Zig core behind this crate. A plugin (`wasm32`) links the built one:
 //! the directory in SCHEMIFY_SDK_LIB, else `../lib`. A native build (a plugin's unit tests, where
-//! every host import is denied) compiles the core with `zig`, which must be on PATH.
+//! every host import is denied) compiles the core with Zig 0.17.1 or newer: `$ZIG`, else `zig`.
 use std::{env, path::PathBuf, process::Command};
 
 fn main() {
@@ -23,7 +23,8 @@ fn main() {
         } else {
             "-fcompiler-rt"
         };
-        let ok = Command::new("zig")
+        println!("cargo:rerun-if-env-changed=ZIG");
+        let ok = Command::new(env::var("ZIG").unwrap_or_else(|_| "zig".into()))
             .current_dir(&out)
             .args(["build-lib", "-O", "ReleaseFast", "-fPIC", rt, "-static"])
             .args(["--name", "schemify", &format!("-femit-bin={name}")])
@@ -31,7 +32,7 @@ fn main() {
             .status();
         assert!(
             ok.is_ok_and(|s| s.success()),
-            "a native build of schemify-abi compiles its core with zig: install Zig and put it on PATH"
+            "a native build of schemify-abi compiles its core with Zig 0.17.1 or newer: put it on PATH as `zig`, or set ZIG to its path"
         );
         out.display().to_string()
     };

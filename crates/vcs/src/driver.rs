@@ -309,7 +309,7 @@ fn start_show(b: &Backend, s: &mut State, host: &Host, out: &mut Out, args: &str
     let head = run(host, &fill(b.show, &rel, &s.prefix, &rev));
     let title = format!("{rel} @ {rev}");
     s.tab = Some(Tab {
-        rel: rel.into_owned(),
+        rel,
         title,
         kind: Body::Text,
         head,
@@ -369,7 +369,6 @@ fn start_blame(b: &Backend, s: &mut State, host: &Host, out: &mut Out, args: &st
         out.log_at(Level::Warn, "vcs.annotate: needs a path");
         return;
     };
-    let rel = rel.into_owned();
     if b.annotate.is_empty() {
         out.log_at(
             Level::Warn,

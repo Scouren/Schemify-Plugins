@@ -1,7 +1,7 @@
 [package]
 name = "schemify-abi"
 description = "The Schemify plugin SDK for Rust: a binding of the Zig core's C ABI."
-version = "2.0.0"
+version = "2.0.1"
 edition = "2024"
 license = "MIT" # also published in the open SDK (github.com/Scouren/Schemify-Plugins)
 rust-version = "1.95"
