@@ -15,12 +15,13 @@ project(hello CXX)
 
 # Schemify's C library. In your own repository, point this at a vendored copy or fetch a
 # pinned Schemify revision (docs/plugins/languages.md, C++).
-set(SCHEMIFY_SDK "${CMAKE_CURRENT_SOURCE_DIR}/../../../crates/protocol/abi/sdk/c"
+set(SCHEMIFY_SDK "${CMAKE_CURRENT_SOURCE_DIR}/../../../sdk/c"
     CACHE PATH "Directory holding schemify.h")
 
 add_executable(hello hello.cpp)
 target_compile_features(hello PRIVATE cxx_std_20)
 target_include_directories(hello PRIVATE "${SCHEMIFY_SDK}")
+target_link_libraries(hello PRIVATE "${SCHEMIFY_SDK}/../lib/libschemify.a")
 target_compile_options(hello PRIVATE -Os -fno-exceptions -fno-rtti -Wall -Wextra)
 target_link_options(hello PRIVATE -nostdlib -Wl,--no-entry -Wl,--strip-all)
 # The module lands next to schemify.project, which names it.

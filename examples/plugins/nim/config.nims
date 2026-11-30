@@ -3,9 +3,9 @@
 #   nix shell nixpkgs#nim nixpkgs#llvmPackages.clang-unwrapped nixpkgs#lld -c nim c hello.nim
 # (on Nix the wrapped clang adds host flags; use clang-unwrapped).
 #
-# Schemify's C library (crates/protocol/abi/sdk/c). In your own repository, vendor that
+# Schemify's C library (sdk/c). In your own repository, vendor that
 # directory or a pinned Schemify checkout and point this at it.
-const schemify = thisDir() & "/../../../crates/protocol/abi/sdk/c"
+const schemify = thisDir() & "/../../../sdk/c"
 
 switch "cpu", "wasm32"
 switch "os", "standalone"   # needs panicoverride.nim
@@ -21,5 +21,5 @@ switch "clang.exe", "clang"
 switch "clang.linkerexe", "clang"
 switch "clang.options.linker", ""
 switch "passC", "--target=wasm32 -ffreestanding -nostdlib -I" & thisDir() & "/include -I" & schemify
-switch "passL", "--target=wasm32 -nostdlib -Wl,--no-entry -Wl,--strip-all"
+switch "passL", "--target=wasm32 -nostdlib -Wl,--no-entry -Wl,--strip-all " & schemify & "/../lib/libschemify.a"
 switch "out", "hello.wasm"

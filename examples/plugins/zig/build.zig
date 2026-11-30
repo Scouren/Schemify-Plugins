@@ -1,9 +1,9 @@
-//! Builds hello.wasm next to schemify.project: `zig build` (Zig 0.16).
+//! Builds hello.wasm next to schemify.project: `zig build` (Zig 0.17.1).
 const std = @import("std");
 
 pub fn build(b: *std.Build) void {
     // The library's root file inside the Schemify repository (build.zig.zon's `schemify`).
-    const schemify = b.dependency("schemify", .{}).path("crates/protocol/abi/sdk/zig/schemify.zig");
+    const schemify = b.dependency("schemify", .{}).path("sdk/zig/schemify.zig");
     const exe = b.addExecutable(.{
         .name = "hello",
         .root_module = b.createModule(.{

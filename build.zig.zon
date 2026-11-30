@@ -1,0 +1,7 @@
+.{
+    .name = .schemify_plugins,
+    .version = "2.0.0",
+    .fingerprint = 0x57c97f13deae6d2,
+    .minimum_zig_version = "0.17.1",
+    .paths = .{ "build.zig", "build.zig.zon", "sdk", "LICENSE" },
+}

@@ -1,0 +1,34 @@
+[package]
+name = "schemify-abi"
+description = "The Schemify plugin SDK for Rust: a binding of the Zig core's C ABI."
+version = "2.0.0"
+edition = "2024"
+license = "MIT" # also published in the open SDK (github.com/Scouren/Schemify-Plugins)
+rust-version = "1.95"
+
+# Not `workspace = true`: the workspace forbids unsafe, and `forbid` cannot be relaxed
+# locally. The guest glue (extern imports) needs one module with `#![allow(unsafe_code)]`,
+# so this crate denies instead of forbids. Everything else stays safe.
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+
+[lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+# The workspace's Google Rust style guide lints (root Cargo.toml), copied because this
+# crate cannot inherit `[workspace.lints]` (see above).
+unwrap_used = "warn"
+wildcard_imports = "warn"
+needless_for_each = "warn"
+string_add = "warn"
+ref_option = "warn"
+missing_panics_doc = "warn"
+missing_errors_doc = "warn"
+must_use_candidate = "warn"
+
+[features]
+# Kept so `features = ["guest"]` still resolves; everything is always built.
+guest = []
+
+[dependencies]

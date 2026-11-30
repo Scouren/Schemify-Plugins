@@ -3,19 +3,7 @@
 // file through ImportC for its types, constants and helpers. -betterC: no druntime, no GC.
 module hello;
 
-import ldc.attributes : llvmAttr;
 import schemify;
-
-// ImportC ignores schemify.h's import attributes, so each host import you call is declared
-// here once more with its module; this declaration shadows the imported one.
-extern (C) {
-    @llvmAttr("wasm-import-module", "schemify") @llvmAttr("wasm-import-name", "table_len")
-    int sch_table_len(uint table);
-    @llvmAttr("wasm-import-module", "schemify") @llvmAttr("wasm-import-name", "read_column")
-    int sch_read_column(uint table, uint column, uint start, uint count, void* dst, uint dstLen);
-    @llvmAttr("wasm-import-module", "schemify") @llvmAttr("wasm-import-name", "read_strings")
-    int sch_read_strings(uint table, uint column, uint start, uint count, void* dst, uint dstLen);
-}
 
 sch_str str(const(char)[] s) => sch_str(s.ptr, cast(uint) s.length);
 

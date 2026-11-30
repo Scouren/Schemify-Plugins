@@ -2,7 +2,8 @@
 # The editor and the core live in a separate, private repository.
 [workspace]
 resolver = "3"
-members = ["crates/protocol/format", "crates/protocol/abi", "sdk/rust/vcs"]
+members = ["crates/protocol/format", "sdk/rust", "crates/vcs"]
+exclude = ["sdk/rust/conformance", "ui", "examples"]
 
 [workspace.package]
 version = "1.0.1"
@@ -30,5 +31,5 @@ must_use_candidate = "warn"
 
 [workspace.dependencies]
 schemify-format = { path = "crates/protocol/format" }
-schemify-abi = { path = "crates/protocol/abi" }
+schemify-abi = { path = "sdk/rust" }
 proptest = { version = "1", default-features = false, features = ["std"] }

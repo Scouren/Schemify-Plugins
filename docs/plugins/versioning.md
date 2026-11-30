@@ -38,6 +38,6 @@ A package's manifest states the versions it was built for: `engine abi 1`, `engi
 
 ## How this is kept honest
 
-- Each SDK's conformance suite (`crates/protocol/abi/sdk/CONFORMANCE.md`) runs against every release, and a release that fails one for the current ABI version does not ship.
+- Each SDK's conformance suite (`sdk/CONFORMANCE.md`) runs against every release, and a release that fails one for the current ABI version does not ship.
 - CI keeps example files of every past format version and checks that each still opens and round-trips.
 - The example plugins in `examples/plugins/` are built against the previous release's SDK and loaded by the new app in CI.

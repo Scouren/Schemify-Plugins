@@ -6,3 +6,11 @@ result-*
 /target-b
 __pycache__/
 target/
+.zig-cache/
+zig-out/
+node_modules/
+*.o
+examples/plugins/d/.dub/
+examples/plugins/*/build/
+sdk/rust/Cargo.lock
+sdk/rust/conformance/Cargo.lock
