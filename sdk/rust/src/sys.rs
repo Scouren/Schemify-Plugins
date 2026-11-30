@@ -16,6 +16,7 @@ impl Str {
         len: 0,
     };
 
+    #[must_use]
     pub fn of(s: &str) -> Str {
         Str {
             ptr: s.as_ptr(),
@@ -26,6 +27,7 @@ impl Str {
     /// # Safety
     /// `ptr` is null or names `len` bytes alive for `'a` (the core's input buffer, or a
     /// borrowed argument).
+    #[must_use]
     pub unsafe fn bytes<'a>(self) -> &'a [u8] {
         if self.ptr.is_null() {
             return &[];

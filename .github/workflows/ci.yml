@@ -51,7 +51,8 @@ jobs:
           use-cache: false
       - run: zig fmt --check sdk/zig build.zig
       - run: sdk/build.sh
-      - run: git diff --exit-code sdk/lib
+      # The archive's member names are the builder's cache paths; the module is exact.
+      - run: git diff --exit-code sdk/lib/schemify_core.wasm
   guests:
     runs-on: ubuntu-latest
     steps:
