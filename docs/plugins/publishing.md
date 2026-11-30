@@ -37,7 +37,7 @@ tool netcount.count Count the nets with a single connection
 - `publisher`: your GitHub organisation or user, lowercase. It may not change later.
 - `categories`: one to four of `sizing simulation layout interop verification docs agent pdk
   version-control`.
-- `grant`: one line per permission the manifest requests, at most 16, each with what the plugin
+- `grant`: one line per permission the manifest requests, at most 32, each with what the plugin
   *does* with it. Users read this before they install.
 - `screenshot`: up to 6, with a caption. `image`: a README image that may show (up to 16). Images
   are PNG, at most 1 MiB, and stand alone on their line in the README. Raw HTML is refused.
@@ -113,5 +113,22 @@ grant spawn:mysim Runs mysim when you simulate
 ```
 
 An archive holds one top folder with a `bin/`. The app downloads the one for this machine, checks
-its sha256, unpacks it and puts its `bin/` first on its own `PATH`. At most 8 `build` lines:
-`linux`, `macos` or `windows` with `x86_64` or `aarch64`.
+its sha256, unpacks it and puts its `bin/` first on its own `PATH`. At most 16 `build` lines:
+`linux`, `macos` or `windows` with `x86_64` or `aarch64`, and `x86_64_v3` (AVX2) or `x86_64_v4`
+(AVX-512) for the CPUs that have them. The best one the CPU runs is used.
+
+### Built for this computer (the default)
+
+After the `build` lines, a release may name its source:
+
+```
+source https://…/mysim-1.2.0-source.tar.gz <sha256> cc cmake
+```
+
+The words after the sha256 are the programs the build needs on `PATH`. The archive holds one top
+folder with an executable `schemify-build`, which the app runs there with a cleared environment and
+only `PREFIX` (install here), `JOBS`, `TMPDIR`, `HOME` and `PATH`. It must install `bin/` under
+`PREFIX`, work from wherever that is moved, fetch nothing, and exit non-zero on any failure; build
+with `-march=native` or its equal. The app builds from source first, and uses a ready-made `build`
+line when a needed program is missing or the build fails. It is your code, run on the user's
+machine when they install: keep it short enough to read.

@@ -64,6 +64,8 @@ jobs:
       - name: default UI pack
         working-directory: ui
         run: cargo build --release --target wasm32-unknown-unknown
+      - name: the version-control crate (its driver is wasm only)
+        run: cargo build -p schemify-vcs --target wasm32-unknown-unknown
       - name: Rust example plugin
         working-directory: examples/plugins/rust
         run: cargo build --release --target wasm32-unknown-unknown

@@ -18,7 +18,8 @@ The ABI is **version 1, unchanged on the wire**. Modules built with older SDKs k
 ## Wasm modules with the SDK
 
 The SDK is the directory [`sdk/`](../../sdk) of this repository. Copy it, or add this repository as a git
-submodule. The library is committed built, so only a Zig plugin needs Zig.
+submodule. The library is committed built, so only a Zig plugin needs Zig (0.17.1 or newer), and the native
+unit tests of a Rust one.
 
 | Path | What |
 |---|---|
