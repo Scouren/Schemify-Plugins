@@ -11,21 +11,21 @@ fn main() {
     } else {
         let out = PathBuf::from(env::var("OUT_DIR").expect("cargo sets it"));
         println!("cargo:rerun-if-changed={here}/../zig");
-        let name = if env::var("CARGO_CFG_TARGET_ENV").is_ok_and(|e| e == "msvc") {
+        let msvc = env::var("CARGO_CFG_TARGET_ENV").is_ok_and(|e| e == "msvc");
+        let name = if msvc {
             "schemify.lib"
         } else {
             "libschemify.a"
         };
+        // link.exe rejects Zig's compiler-rt object; the MSVC runtime has what the core needs.
+        let rt = if msvc {
+            "-fno-compiler-rt"
+        } else {
+            "-fcompiler-rt"
+        };
         let ok = Command::new("zig")
             .current_dir(&out)
-            .args([
-                "build-lib",
-                "-O",
-                "ReleaseSafe",
-                "-fPIC",
-                "-fcompiler-rt",
-                "-static",
-            ])
+            .args(["build-lib", "-O", "ReleaseFast", "-fPIC", rt, "-static"])
             .args(["--name", "schemify", &format!("-femit-bin={name}")])
             .arg(format!("{here}/../zig/capi.zig"))
             .status();
