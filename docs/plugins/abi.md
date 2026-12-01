@@ -143,7 +143,7 @@ The plugin gets those that are in **both**.
 |---|---|---|
 | `read_project` | `fs_read`, `fs_list` of project paths | Reads the project directory |
 | `write_project` | `fs_write`, `fs_remove` | Reads and writes the project directory |
-| `spawn:<program>` | `spawn` of exactly that program | Consent to run the child, or the directory of another program it runs |
+| `spawn:<program>` | `spawn` of exactly that program, sandboxed | Consent to run the child, or the directory of another program it runs |
 | `network` | `fetch` | TCP stays open |
 | `clipboard` | `clipboard_get`, `clipboard_set` | No effect |
 | `read:<NAME>` | `fs_read`, `fs_list` under the directory in environment variable `NAME` | The variable `NAME` is passed on, and the absolute paths in it (separated by `:`) are readable |
@@ -385,7 +385,23 @@ never on a path whose last part is `schemify.project` or `schemify.lock`.
 
 **`spawn`**: `argv` is one line of values ([section 4](#4-line-records-the-text-encoding)):
 `ngspice -b "my deck.cir"`. The first value must equal a granted program exactly. It is looked up
-on `PATH`, after the person's own program settings. It runs in the project directory, with the app's environment, **outside any sandbox**.
+on `PATH`, after the person's own program settings. It runs in the project directory, in the same sandbox as a child process
+([table](#3-grants)): a clean environment, and only what the plugin's grants name. What differs:
+
+- It writes the project only with `write_project`. Its `HOME` and `TMPDIR` are a directory of the
+  plugin's own outside the project, kept between runs.
+- `git`, `jj`, `hg`, `svn` and `p4` find the person's settings: those programs get the real `HOME`
+  and may read their own files in it (git: `.gitconfig` and `.config/git/`), nothing else there. A
+  file those include is not readable.
+- With `read_project`, `git`, `jj`, `hg` and `svn` may read their repository's metadata when it is
+  above the project or elsewhere (a git worktree or submodule). They never write it there.
+- A server needs `network`. A variable such as `P4PORT` needs its `read:` grant.
+- The sandbox needs `python3` on `PATH`. Without it `spawn` answers `-E_GONE` and says so. On macOS,
+  Windows and Linux without Landlock there is no sandbox: the program gets the same environment and
+  runs as the person. Do not rely on either.
+- A program with `write_project` can write `.git/hooks` and `.git/config` inside the project, which
+  the person's own git obeys later.
+
 `stdin` is written to it and closed. An empty `argv` with the data `keep-alive` is different: it
 attaches to the package's running child and answers with the child's hello line, or `-E_GONE`. It
 needs any `spawn` grant. That is all `pyshim.wasm` does. You do not need it.
