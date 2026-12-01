@@ -88,9 +88,17 @@ click; one that does shows the new ones marked NEW and changes nothing until the
 
 ## Withdrawing a build
 
-Open a pull request that adds the module's sha256 to the index repository's `revoked` file (or
-ask Scouren to). Once that index is published, an app that reads it refuses to load the build at
-its next start, wherever it was installed from.
+Open a pull request that adds a line to the index repository's `revoked` file (or ask Scouren to):
+
+- a wasm release: the module's sha256 (64 hex digits);
+- a git release, which includes everything with a `child`, a skill or no module of its own: the
+  commit (all 40 hex digits). A module's sha256 does not work for a plugin that uses the app's
+  `pyshim.wasm`: that file is the same for all of them.
+
+Once that index is published, an app that reads it refuses to load the build at its next start,
+wherever it was installed from. A running app keeps it until then. A `kind tool` program cannot be
+revoked: remove its release. Apps older than the first one with commit revocation refuse an index
+that uses it.
 
 ## Native programs
 
