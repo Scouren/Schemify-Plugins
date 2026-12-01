@@ -26,7 +26,9 @@ fn main() {
         println!("cargo:rerun-if-env-changed=ZIG");
         let ok = Command::new(env::var("ZIG").unwrap_or_else(|_| "zig".into()))
             .current_dir(&out)
+            // Any CPU of this architecture: a cached `target` may run on another machine.
             .args(["build-lib", "-O", "ReleaseFast", "-fPIC", rt, "-static"])
+            .args(["-mcpu", "baseline"])
             .args(["--name", "schemify", &format!("-femit-bin={name}")])
             .arg(format!("{here}/../zig/capi.zig"))
             .status();
